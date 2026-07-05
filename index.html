@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ESSZENBIO — 商業模型與生態鏈結系統</title>
+    <!-- Google Fonts 實體加載，確保多端完美清晰渲染 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 豪華行動端圖標庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0F2E23', // 深森林綠 (主調)
+                            800: '#174032',
+                            700: '#215443',
+                            100: '#E6EFEA',
+                            gold: '#D4AF37', // 香檳金 (強調色)
+                            goldlight: '#F4E8C1',
+                            charcoal: '#1E2229', // 更深沉穩定的碳黑，提高對比
+                            cream: '#FDFBF7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FAFAFB;
+            /* 自適應 Apple/Google 手機安全區避免遮擋 */
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0F2E23 0%, #174032 100%);
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            border-color: #D4AF37;
+        }
+    </style>
+</head>
+<body class="text-brand-charcoal antialiased">
+
+    <!-- Premium Header / Hero Banner -->
+    <header class="gradient-bg text-white py-14 px-6 relative overflow-hidden pt-[calc(3.5rem+env(safe-area-inset-top))]">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="space-y-4 md:max-w-2xl">
+                <span class="inline-block bg-brand-gold text-brand-900 font-extrabold px-3.5 py-1 rounded-full text-xs tracking-widest uppercase">
+                    商業模型與生態鏈結：實務與利潤體系
+                </span>
+                <h1 class="text-3xl md:text-5xl font-black text-white leading-tight">
+                    ESSZENBIO <br>
+                    <span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">從技術代差到市場獲利的深度轉化策略</span>
+                </h1>
+                <p class="text-slate-200 text-sm md:text-base font-normal leading-relaxed">
+                    打破傳統化妝品壓貨痛點，透過「源+潤」基底與「高活性精華」的分離架構，以極少 SKU 現場「瞬時乳化」生成專屬護膚品。用透明可見的利潤公式，確保經銷商享有扎實的 25% 高毛利！
+                </p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center w-full md:w-80 shrink-0">
+                <p class="text-brand-gold font-extrabold text-lg mb-1 tracking-wider">ESSZENBIO 生態系統</p>
+                <p class="text-slate-200 text-xs font-medium">三大科技與經營優勢</p>
+                <div class="mt-4 pt-4 border-t border-white/10 flex justify-around text-xs">
+                    <div>
+                        <span class="block text-xl font-bold text-white">500 Da</span>
+                        <span class="text-slate-300 font-medium mt-0.5 block">超導滲透率</span>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-white">100K</span>
+                        <span class="text-slate-300 font-medium mt-0.5 block">入門儲值</span>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-brand-gold">25%</span>
+                        <span class="text-slate-300 font-medium mt-0.5 block">紮實毛利</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tab (Anchor) -->
+    <div class="sticky top-0 bg-white shadow-md z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 flex justify-around md:justify-start gap-8 py-4 text-sm font-bold text-slate-500 overflow-x-auto whitespace-nowrap">
+            <a href="#product-定位" class="text-brand-900 border-b-2 border-brand-gold pb-1 px-1">1. 產品定位與對標</a>
+            <a href="#payment-解方" class="hover:text-brand-900 transition-colors pb-1 px-1">2. 綠界20萬限制金流解方</a>
+            <a href="#profit-試算" class="hover:text-brand-900 transition-colors pb-1 px-1">3. 經銷/代理利潤試算器</a>
+            <a href="#compliance-稅務" class="hover:text-brand-900 transition-colors pb-1 px-1">4. 合規稅務發票架構</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 md:px-6 py-12 space-y-16">
+
+        <!-- SECTION 1: 產品定位與對標分析 -->
+        <section id="product-定位" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900">
+                    產品定位與國際大牌對標
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">採取「高品質、務實定價」的滲透戰略。基底充足日用打底，精華高活性滴滴珍貴。</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- AQUA [源] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-900 text-white text-xs px-3.5 py-1.5 rounded-bl-xl font-bold z-10">基底日用 (30ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="源.jpg" alt="源 前導精華液" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/E6EFEA/0F2E23?text=AQUA+源'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[源]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">AQUA</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">前導精華液</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>微分子玻尿酸、AQUALANCE</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>專櫃前導精華水 (如雅詩蘭黛、蘭蔻)
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 1,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OLEA [潤] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-900 text-white text-xs px-3.5 py-1.5 rounded-bl-xl font-bold z-10">基底日用 (30ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="潤.jpg" alt="潤 前導精華油" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/E6EFEA/0F2E23?text=OLEA+潤'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[潤]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">OLEA</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">前導精華油</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>原生橄欖油、神經醯胺</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>頂級修護精華油 (如 L'Occitane)
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 1,980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PLENA [丰] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="丰.jpg" alt="丰 蜜潤精華露" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=PLENA+丰'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[丰]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">PLENA</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">蜜潤精華露</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>黃金王漿酸、沙棘全果萃取、水解蜂王漿小分子胜肽 胺基酸</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>La Mer 經典系列
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 3,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROSIDA [澤] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="澤.jpg" alt="澤 水漾精華露" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=ROSIDA+澤'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[澤]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">ROSIDA</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">水漾精華露</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>傳明酸、黃金王漿酸、水解蜂王漿小分子胜肽 胺基酸</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>SK-II 青春露 / 美白系列
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 2,980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qi [炁] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="炁.jpg" alt="炁 臻萃精華露" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=Qi+炁'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[炁]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">Qi</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">臻萃精華露</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>水解人蔘皂苷、五胜肽</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>HR 黑繃帶 / La Prairie
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 3,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AUREA [蘊] -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative overflow-hidden flex flex-col group">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center">
+                        <img src="蘊.jpg" alt="蘊 鎏光潤澤精華油" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=AUREA+蘊'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="mb-4">
+                            <span class="text-2xl font-black text-brand-gold">[蘊]</span>
+                            <span class="text-sm font-bold text-slate-400 ml-1">AUREA</span>
+                            <h3 class="text-lg font-bold text-brand-900 mt-1">鎏光潤澤精華油</h3>
+                        </div>
+                        <div class="space-y-3 text-sm flex-grow">
+                            <p class="text-slate-800 font-medium"><strong class="text-brand-900 font-bold">核心成分：</strong>沙棘果油(2-7)、植物固醇</p>
+                            <p class="text-slate-800 bg-brand-100/50 p-2.5 rounded-lg text-xs font-medium border border-brand-100">
+                                <strong class="text-brand-900 font-bold">對標國際大牌：</strong>高奢滋養精華油 (如 Sisley)
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-gray-100 flex justify-between items-baseline">
+                            <span class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="text-xl font-black text-brand-900">NT$ 2,980</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Proposition Statement -->
+            <div class="bg-brand-900 text-white p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h4 class="text-lg font-extrabold text-brand-gold">分離式乳化架構：1＋1 ＞ 10</h4>
+                    <p class="text-slate-100 text-sm md:text-base font-normal max-w-xl leading-relaxed">
+                        傳統品牌必須針對各種膚況（嫩白、延緩肌膚老化、修護舒緩）庫存數十種乳液，造成經銷商沈重庫存與過期風險。
+                        ESSZENBIO 僅需維持<strong>「源」</strong>與<strong>「潤」</strong>兩大打底基底，配合四款針對性<strong>活性精華</strong>，消費者掃描條碼依當日膚況現場瞬時乳化，極大化經銷商 SKU 效率！
+                    </p>
+                </div>
+                <div class="bg-white/10 p-4 rounded-xl text-center w-full md:w-auto shrink-0 border border-white/10">
+                    <span class="text-xs text-brand-goldlight font-bold block">經銷商 SKU 庫存比</span>
+                    <span class="text-3xl font-black text-brand-gold block my-1">降低 80%</span>
+                    <span class="text-[10px] bg-red-500 text-white px-2.5 py-0.5 rounded-full font-bold">大幅釋放流動資金</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: 綠界個人收款20萬限制解方 -->
+        <section id="payment-解方" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-900">
+                    經銷商個人收款 20 萬限制：中央金流安全鏈
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">針對台灣綠界 (ECPay) 個人銷售額限制，我們在法規與機制上做了精妙的代收代付自動分流，讓經銷商無限放大營業額。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Explanatory Text and Pain Points -->
+                <div class="space-y-6 flex flex-col justify-between">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-xl space-y-2.5 shadow-sm">
+                        <h4 class="font-extrabold text-red-900 text-sm md:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-red-600 text-lg"></i>
+                            傳統經銷商自行架站收款的巨大痛點：
+                        </h4>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-1.5 list-disc pl-5 font-medium">
+                            <li>綠界等第三方金流，個人帳號每年/每季收款<strong>上限僅 20 萬元新台幣</strong>，一旦業績起飛將立即卡死無法收款。</li>
+                            <li>個人申報個人營所稅、一時貿易所得程序複雜，稍有不慎面臨國稅局補稅與高額罰款。</li>
+                        </ul>
+                    </div>
+
+                    <!-- Visual Value Chain Breakdown Card -->
+                    <div class="bg-brand-900 text-white p-6 rounded-2xl space-y-4 border border-brand-800 shadow-lg">
+                        <h4 class="font-bold text-brand-gold text-sm flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-brand-gold inline-block"></span>
+                            實務雙軌金流分配模型 (以源 MSRP 1,680 為例)
+                        </h4>
+                        
+                        <!-- Path 1 Grid -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] bg-brand-700 text-brand-goldlight px-2.5 py-0.5 rounded font-extrabold">模式一：實體進貨自發貨（第一階段 & 路徑一）</span>
+                                <span class="text-[10px] text-slate-300 font-bold">賺取 25% 完整毛利</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2 text-center text-[11px] text-white font-bold">
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">消費者付</span>
+                                    <span class="block text-white mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">代理商代收</span>
+                                    <span class="block text-brand-gold mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">雲端平台費10%</span>
+                                    <span class="block text-emerald-400 mt-1">$168</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">撥還「成本+25%利潤」</span>
+                                    <span class="block text-green-400 mt-1">$1,512</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">回收本金+毛利</span>
+                                    <span class="block text-brand-goldlight mt-1">$1,210+$302</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Path 2 Grid -->
+                        <div class="space-y-2 pt-2 border-t border-white/10">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] bg-brand-gold text-brand-900 px-2 py-0.5 rounded font-extrabold">模式二：無本代發模式（提撥 10% 成本作為代發費）</span>
+                                <span class="text-[10px] text-slate-300 font-bold">免壓本金、零囤貨</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2 text-center text-[11px] text-white font-bold">
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">消費者付</span>
+                                    <span class="block text-white mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">代理商代收</span>
+                                    <span class="block text-brand-gold mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">平台費10%</span>
+                                    <span class="block text-emerald-400 mt-1">$168</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">代理商後勤費</span>
+                                    <span class="block text-emerald-400 mt-1">$121</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">經銷無本淨利</span>
+                                    <span class="block text-green-400 font-extrabold mt-1">$181</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-200 leading-relaxed pt-2 border-t border-white/5 mt-2 font-medium">
+                            📌 <strong>重要金流流向說明</strong>：消費者在前端付款時支付的是 <strong>MSRP 全額（含 10% 雲端技術授權服務）</strong>。該款項直接進入<strong>代理商法人綠界帳號</strong>。代理商作為資金中樞，<strong>代收此 10% 後轉付平台商</strong>，完全不扣減任何經銷與代理的通路基本毛利，流程極度透明。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Visual Flowchart -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-md flex flex-col justify-between">
+                    <h4 class="font-bold text-brand-900 text-sm border-b pb-3 mb-4">
+                        金流運作與對帳結算流程圖
+                    </h4>
+                    
+                    <div class="space-y-4 relative">
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-gold text-brand-900 font-extrabold text-xs flex items-center justify-center shrink-0">1</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">消費者下單購買</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">消費者支付 <strong>100% MSRP 全額</strong>（含科技授權費），款項直接匯入<strong>代理商法人綠界金流</strong>。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Line -->
+                        <div class="absolute left-3 top-6 w-0.5 h-12 bg-gray-200"></div>
+
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-3 pt-4">
+                            <div class="w-6 h-6 rounded-full bg-brand-900 text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">代理商代收款與平台費轉交</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">代理商收到綠界全額撥款，<strong>轉交由消費者自付之 10% 雲端系統授權與維護費</strong> 給平台方。剩餘 90% 款項進入實質分配池。</p>
+                            </div>
+                        </div>
+
+                        <!-- Line -->
+                        <div class="absolute left-3 top-20 w-0.5 h-12 bg-gray-200"></div>
+
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-3 pt-4">
+                            <div class="w-6 h-6 rounded-full bg-brand-900 text-white font-extrabold text-xs flex items-center justify-center shrink-0">3</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">一瓶一碼系統掃描確認</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">消費者收到產品並掃 QR Code 激活配方，後台確認出貨方與合作階段，自動進行拆帳。</p>
+                            </div>
+                        </div>
+
+                        <!-- Line -->
+                        <div class="absolute left-3 top-34 w-0.5 h-12 bg-gray-200"></div>
+
+                        <!-- Step 4 -->
+                        <div class="flex items-start gap-3 pt-4">
+                            <div class="w-6 h-6 rounded-full bg-brand-gold text-brand-900 font-extrabold text-xs flex items-center justify-center shrink-0">4</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">撥款至經銷商帳戶</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">
+                                    <strong>實體進貨期：</strong> 撥回<strong>「經銷商進貨成本 + 25% 實打實毛利」</strong>。<br>
+                                    <strong>無本代發期：</strong> 提撥 <strong>進貨成本的 10%</strong> 作為代理商代發後勤費，剩餘皆為經銷商無本淨拿！
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-slate-500 font-semibold">
+                        * 註：金流作業因保障鑑賞期安全，於交易完成過 7 天營運鑑賞期後第一個工作天自動啟動撥付，保障雙方無退貨呆帳風險。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 經銷商 & 代理商利潤試算器 -->
+        <section id="profit-試算" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900">
+                    經銷商雙軌利潤實戰模擬器
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">經銷商首批出清手頭庫存後，可自由選擇【實體備貨賺 25%】或【無本代發零風險】。清晰拆解每一塊錢流向：</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Inputs and Product Setup (Left) -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-md lg:col-span-6 space-y-6">
+                    <div class="border-b pb-4">
+                        <h4 class="font-extrabold text-brand-900 text-base mb-3">步驟一：點選目標合作階段</h4>
+                        <div class="grid grid-cols-1 gap-3">
+                            <!-- Phase 1 / Path A Button -->
+                            <button onclick="selectPhase('p1')" id="btn-p1" class="phase-btn p-4 rounded-xl border-2 text-left transition-all duration-200 border-brand-gold bg-brand-100/50">
+                                <span class="block font-black text-sm text-brand-900">1. 實體進貨模式 (首批與再進貨)</span>
+                                <span class="text-xs text-slate-700 mt-1 block font-medium">自行承擔進貨成本<br>結算撥回：<span class="text-brand-900 font-bold bg-white px-1 rounded">您的進貨本金 + 實打實 25% 毛利</span></span>
+                            </button>
+                            <!-- Phase 2 Path B Button -->
+                            <button onclick="selectPhase('p2b')" id="btn-p2b" class="phase-btn p-4 rounded-xl border-2 text-left transition-all duration-200 border-gray-100 hover:border-brand-gold/50">
+                                <span class="block font-black text-sm text-brand-900">2. 無本代發模式 (零囤貨)</span>
+                                <span class="text-xs text-slate-700 mt-1 block font-medium">免壓資金、免包貨出貨<br>從您的 25% 毛利中提撥一小部分(成本10%)給代理商作為後勤費，其餘全拿！</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-extrabold text-brand-900 text-base">步驟二：調整預期銷售數量</h4>
+                            <div class="flex gap-2">
+                                <button onclick="resetToStandardSet(1)" class="text-xs text-brand-900 bg-brand-100 hover:bg-brand-100/80 px-4 py-1.5 rounded-full font-bold transition-colors min-h-[44px]">
+                                    帶入 1 套
+                                </button>
+                                <button onclick="resetToStandardSet(8.18)" class="text-xs text-brand-900 bg-brand-100 hover:bg-brand-100/80 px-4 py-1.5 rounded-full font-bold transition-colors min-h-[44px]">
+                                    帶入約 10 萬進貨量
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- List of Products to Adjust -->
+                        <div class="space-y-3 overflow-y-auto pr-2 custom-scrollbar" style="max-height: 400px;" id="product-list-container">
+                            <!-- JS will populate this with images -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Report & Calculations (Right) -->
+                <div class="space-y-6 lg:col-span-6">
+                    <div class="bg-brand-900 text-white rounded-2xl p-6 shadow-xl space-y-5 relative overflow-hidden">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-brand-700/20 rounded-full blur-2xl"></div>
+                        
+                        <h4 class="font-extrabold text-brand-gold text-lg border-b border-white/10 pb-3 flex items-center justify-between tracking-wide">
+                            <span>結算書：經銷商利潤公式揭密</span>
+                            <span id="label-active-phase" class="text-xs bg-brand-gold text-brand-900 px-2.5 py-0.5 rounded-full font-black">實體進貨模式</span>
+                        </h4>
+
+                        <div class="space-y-4 text-sm font-medium">
+                            <!-- 1. Raw MSRP -->
+                            <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                                <span class="text-slate-300 text-xs">① 終端消費者總支付 (MSRP)</span>
+                                <span class="font-black text-white text-base font-mono" id="calc-raw-msrp">NT$ 0</span>
+                            </div>
+
+                            <!-- 2. Platform Fee -->
+                            <div class="flex justify-between items-center text-slate-300 px-2">
+                                <div>
+                                    <span class="block">② 扣除：平台雲端系統費</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">MSRP × 10% (代理商代收轉付)</span>
+                                </div>
+                                <span class="font-mono text-brand-goldlight text-sm" id="calc-platform-fee">- NT$ 0</span>
+                            </div>
+
+                            <!-- Net Pool -->
+                            <div class="flex justify-between items-center text-slate-300 px-2 border-b border-white/10 pb-2">
+                                <div>
+                                    <span class="block font-bold text-white">可分配利潤池 (① - ②)</span>
+                                </div>
+                                <span class="font-mono text-white text-sm font-bold" id="calc-net-pool">NT$ 0</span>
+                            </div>
+
+                            <!-- 3. Distributor Cost -->
+                            <div class="flex justify-between items-center text-slate-300 px-2 pt-2" id="row-goods-cost">
+                                <div>
+                                    <span class="block">③ 經銷商進貨成本</span>
+                                    <span class="text-[10px] text-slate-400 font-mono">利潤池 / 1.25</span>
+                                </div>
+                                <span class="font-mono text-white text-sm" id="calc-goods-cost">NT$ 0</span>
+                            </div>
+
+                            <!-- 4. Real 25% Profit! -->
+                            <div class="flex justify-between items-center text-slate-300 px-2">
+                                <div>
+                                    <span class="block font-bold text-green-300">④ 經銷商紮實毛利 (25%)</span>
+                                    <span class="text-[10px] text-green-400/70 font-mono">利潤池 - 進貨成本 (即進貨成本的 25%)</span>
+                                </div>
+                                <span class="font-mono text-green-300 text-lg font-black" id="calc-base-profit">+ NT$ 0</span>
+                            </div>
+
+                            <!-- 5. Drop-shipping Fee (Only for Path B) -->
+                            <div class="flex justify-between items-center text-slate-300 hidden bg-red-900/30 -mx-4 px-4 py-2 mt-2 border border-red-800/50 rounded" id="row-agent-op-fee">
+                                <div>
+                                    <span class="block text-red-300 font-bold">無本代發：扣除代理後勤費</span>
+                                    <span class="text-[10px] text-red-300/70 font-mono">經銷商進貨成本 × 10%</span>
+                                </div>
+                                <span class="font-mono text-red-300 text-sm font-bold" id="calc-agent-op-fee">- NT$ 0</span>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-black/20 rounded-xl border border-white/5 space-y-3">
+                                <!-- Payout Total -->
+                                <div class="flex justify-between items-baseline" id="row-payout">
+                                    <span class="block text-xs text-brand-goldlight font-extrabold">代理商將撥付總額 (退還成本③ + 毛利④)</span>
+                                    <span class="text-xl font-black text-brand-gold font-mono" id="calc-payout-amt">NT$ 0</span>
+                                </div>
+
+                                <!-- Net Business Income -->
+                                <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                    <div>
+                                        <span class="block text-sm text-white font-extrabold" id="label-net-profit-title">您的實際入袋淨賺</span>
+                                        <span class="text-[10px] text-green-400 font-bold" id="desc-net-profit">完整 25% 毛利！</span>
+                                    </div>
+                                    <span class="text-3xl font-black text-green-400 font-mono drop-shadow-md" id="calc-net-profit">NT$ 0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Profit Card -->
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-md space-y-3">
+                        <h4 class="font-extrabold text-brand-900 text-sm border-b pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-building-shield text-brand-700"></i> 代理商收益視角 (給代理商看)
+                        </h4>
+                        <div class="space-y-2 text-xs text-slate-700 font-medium">
+                            <div class="flex justify-between items-center">
+                                <span>代理商供貨批發利潤：</span>
+                                <span id="calc-agent-base" class="font-black text-brand-900 font-mono">NT$ 0</span>
+                            </div>
+                            <div class="flex justify-between items-center hidden text-brand-700 font-bold" id="row-agent-bonus">
+                                <span>無本代發模式：加收後勤物流費：</span>
+                                <span id="calc-agent-bonus" class="font-black font-mono">+NT$ 0</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-gray-200">
+                                <span class="font-bold text-brand-900">代理商總沉澱利潤：</span>
+                                <span class="font-black text-brand-gold text-lg font-mono" id="calc-agent-profit">NT$ 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: 台灣國稅局合規稅務發票架構 -->
+        <section id="compliance-稅務" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900">
+                    國稅局合規稅務與發票流動
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">杜絕「重複課稅」或「代收代付認定不符」稅務風險，ESSZENBIO 設計了完整的受託代銷發票開立路徑。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Tax Case 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="flex items-center gap-3 border-b pb-3">
+                        <span class="bg-brand-100 text-brand-900 font-extrabold px-2.5 py-1 rounded text-xs">實體進貨模式發票流</span>
+                    </div>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-3 font-medium mt-4">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>經銷商進貨：</strong>經銷商支付 10 萬時，代理商開立 <strong>10 萬（含稅）三聯式發票</strong>給經銷商。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>消費者下單：</strong>代理商法人綠界收款，並直接開立 <strong>MSRP 全額 B2C 發票</strong>給消費者。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>撥款結算：</strong>代理商退還「經銷商進貨成本 + 25% 毛利」給經銷商。經銷商則開立 <strong>對應金額（含稅）三聯式發票</strong>（品名：代銷商品結算款）級代理商沖銷。</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tax Case 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="flex items-center gap-3 border-b pb-3">
+                        <span class="bg-brand-goldlight text-brand-900 font-extrabold px-2.5 py-1 rounded text-xs">無本代發模式發票流</span>
+                    </div>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-3 font-medium mt-4">
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>消費者下單：</strong>消費者於網頁下單付款，代理商綠界收款並直接開立 <strong>MSRP 全額 B2C 發票</strong>給消費者。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>佣金撥付：</strong>代理商撥付經銷商銷售無本淨利潤給經銷商。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-brand-gold font-bold">✔</span>
+                            <span><strong>憑證開立：</strong>
+                                <br>• 經銷商若為行號：開立 <strong>淨佣金金額三聯發票</strong>（品名：銷售推廣佣金）。
+                                <br>• 經銷商若為個人：填寫<strong>「個人一時貿易申報表」</strong>或由代理商申報<strong>「個人執行業務所得（9A-50 佣金）」</strong>。
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Contact & CTA -->
+        <section class="gradient-bg text-white rounded-3xl p-8 md:p-12 text-center space-y-6 relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-48 h-48 bg-brand-gold/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-brand-gold/10 rounded-full blur-2xl"></div>
+            
+            <div class="max-w-xl mx-auto space-y-4 relative z-10">
+                <h3 class="text-2xl md:text-4xl font-extrabold text-brand-goldlight">即刻加入，搶佔綠能動態護膚藍海</h3>
+                <p class="text-sm md:text-base text-slate-200">
+                    不論您是實體沙龍業主、美容創業家 or 社群 KOL，ESSZENBIO 的透明分潤系統與中央金流都將是您最堅實的商業後盾。
+                </p>
+                <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="showContactModal()" class="bg-brand-gold hover:bg-brand-gold/90 text-brand-900 font-bold px-8 py-3 rounded-full text-sm transition-all shadow-lg hover:shadow-brand-gold/20 min-h-[44px]">
+                        聯繫品牌招商團隊
+                    </button>
+                    <a href="#profit-試算" class="border border-white/20 hover:border-white/50 px-8 py-3 rounded-full text-sm font-semibold transition-all min-h-[44px] flex items-center justify-center">
+                        再次試算利潤
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-900 text-slate-400 py-12 px-6 border-t border-brand-800 text-center">
+        <div class="max-w-6xl mx-auto space-y-4">
+            <p class="text-white font-extrabold tracking-wide text-sm">ESSZENBIO</p>
+            <p class="text-xs">© 2026 ESSZENBIO 生醫科技股份有限公司. All Rights Reserved. 台北市新店區</p>
+            <p class="text-[10px] text-slate-500 font-medium">本系統數值四捨五入可能產生微小尾差，相關利潤試算依實際銷售品項比例與合約細則為主。</p>
+        </div>
+    </footer>
+
+    <!-- SUCCESS MODAL (Custom, no alert) -->
+    <div id="contact-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden transition-all">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 space-y-6 text-center shadow-2xl relative">
+            <button onclick="hideContactModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg">×</button>
+            <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-900 flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+            <div class="space-y-2">
+                <h4 class="font-extrabold text-brand-900 text-lg">品牌諮詢專案已啟動</h4>
+                <p class="text-xs text-gray-500">感謝您的關注！ESSZENBIO 招商團隊將於 24 小時內與您取得聯繫，並提供專屬合規加盟合約範本。</p>
+            </div>
+            <button onclick="hideContactModal()" class="w-full bg-brand-900 text-white font-bold py-2.5 rounded-xl text-xs hover:bg-brand-800 transition-colors">
+                確認
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript logic for reactive calculator -->
+    <script>
+        // Product Info and pricing with images
+        const products = {
+            p1: { name: "[源] 前導精華液", msrp: 1680, qty: 0, img: "源.jpg", type: "基底" },
+            p2: { name: "[潤] 前導精華油", msrp: 1980, qty: 0, img: "潤.jpg", type: "基底" },
+            p3: { name: "[丰] 蜜潤精華露", msrp: 3680, qty: 0, img: "丰.jpg", type: "活性" },
+            p4: { name: "[澤] 水漾精華露", msrp: 2980, qty: 0, img: "澤.jpg", type: "活性" },
+            p5: { name: "[炁] 臻萃精華露", msrp: 3680, qty: 0, img: "炁.jpg", type: "活性" },
+            p6: { name: "[蘊] 鎏光潤澤精華油", msrp: 2980, qty: 0, img: "蘊.jpg", type: "活性" }
+        };
+
+        let currentPhase = 'p1';
+
+        // 渲染商品列表 HTML (包含圖片)
+        function renderProductList() {
+            const container = document.getElementById('product-list-container');
+            container.innerHTML = '';
+            for (let pId in products) {
+                const p = products[pId];
+                const badgeColor = p.type === '基底' ? 'bg-brand-900 text-brand-gold' : 'bg-brand-gold text-brand-900';
+                
+                const html = `
+                    <div class="flex items-center justify-between p-2.5 bg-gray-50 border border-gray-100 rounded-xl hover:border-brand-300 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover border border-gray-200" onerror="this.src='https://placehold.co/100/E6EFEA/0F2E23?text=${p.name.charAt(1)}'">
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-0.5">
+                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded leading-none ${badgeColor}">${p.type}</span>
+                                    <span class="text-sm font-bold text-brand-900">${p.name}</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 font-mono font-bold">MSRP $${p.msrp.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 bg-white rounded-lg p-1 border border-gray-200 shadow-sm">
+                            <button onclick="adjustQty('${pId}', -1)" class="w-7 h-7 rounded bg-gray-50 hover:bg-gray-100 text-slate-600 font-bold transition-colors">-</button>
+                            <span id="qty-${pId}" class="w-8 text-center font-black text-sm text-brand-900">${p.qty}</span>
+                            <button onclick="adjustQty('${pId}', 1)" class="w-7 h-7 rounded bg-gray-50 hover:bg-gray-100 text-slate-600 font-bold transition-colors">+</button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            }
+        }
+
+        function resetToStandardSet(multiplier) {
+            if (!multiplier) multiplier = 8.18;
+            for (let pId in products) {
+                if (multiplier === 8.18) {
+                    products[pId].qty = 8.18;
+                } else {
+                    products[pId].qty = Math.round(multiplier);
+                }
+            }
+            updateUI();
+        }
+
+        function adjustQty(pId, change) {
+            if (products[pId].qty % 1 !== 0) {
+                products[pId].qty = Math.round(products[pId].qty);
+            }
+            products[pId].qty = Math.max(0, products[pId].qty + change);
+            updateUI();
+        }
+
+        function selectPhase(phase) {
+            currentPhase = phase;
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('border-brand-gold', 'bg-brand-100/50');
+                btn.classList.add('border-gray-100');
+            });
+            const activeBtn = document.getElementById(`btn-${phase}`);
+            activeBtn.classList.remove('border-gray-100');
+            activeBtn.classList.add('border-brand-gold', 'bg-brand-100/50');
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update Quantities in UI
+            for (let pId in products) {
+                const el = document.getElementById(`qty-${pId}`);
+                if(el) {
+                    let val = products[pId].qty;
+                    el.innerText = (val % 1 === 0) ? val : val.toFixed(2);
+                }
+            }
+
+            // ==========================================
+            // 精準數學公式 (明確展示經銷商 25% 毛利邏輯)
+            // ==========================================
+            // 1. rawMSRP = 終端售價加總
+            // 2. platformFee = rawMSRP * 10%
+            // 3. netPool (利潤池) = rawMSRP - platformFee (即 MSRP 90%)
+            // 4. distCost (經銷商進貨成本) = netPool / 1.25 (即 MSRP 72%)
+            // 5. distProfit (經銷商紮實25%毛利) = netPool - distCost (即 MSRP 18%，但它是進貨成本的 25%)
+
+            let rawMSRP = 0;
+            for (let pId in products) {
+                rawMSRP += products[pId].qty * products[pId].msrp;
+            }
+
+            let platformFee = rawMSRP * 0.10;
+            let netPool = rawMSRP - platformFee;
+            let distCost = netPool / 1.25; 
+            let distProfit = netPool - distCost; // 這就是扎扎實實進貨成本的 25%
+            
+            // Agent Cost calculation
+            let agentCost = distCost / 1.25; 
+            let agentProfitBase = distCost - agentCost; 
+
+            let dropShippingFee = 0;
+            let finalDistNetProfit = 0;
+            let finalPayoutAmt = 0;
+            let agentTotalProfit = 0;
+
+            const labelActivePhase = document.getElementById('label-active-phase');
+            const rowGoodsCost = document.getElementById('row-goods-cost');
+            const rowAgentOpFee = document.getElementById('row-agent-op-fee');
+            const rowPayout = document.getElementById('row-payout');
+            const descNetProfit = document.getElementById('desc-net-profit');
+            const rowAgentBonus = document.getElementById('row-agent-bonus');
+
+            if (currentPhase === 'p1') {
+                // 實體備貨模式
+                labelActivePhase.innerText = '實體進貨模式';
+                rowGoodsCost.classList.remove('hidden');
+                rowAgentOpFee.classList.add('hidden');
+                rowPayout.classList.remove('hidden');
+                rowAgentBonus.classList.add('hidden');
+
+                descNetProfit.innerText = '完整 25% 備貨毛利！';
+                
+                finalPayoutAmt = distCost + distProfit; // 退還成本 + 25%利潤
+                finalDistNetProfit = distProfit; // 淨賺就是那 25% 利潤
+                agentTotalProfit = agentProfitBase;
+
+            } else if (currentPhase === 'p2b') {
+                // 無本代發模式
+                labelActivePhase.innerText = '無本代發模式';
+                rowGoodsCost.classList.add('hidden'); // 無本，不顯示進貨成本這行
+                rowAgentOpFee.classList.remove('hidden');
+                rowPayout.classList.add('hidden'); // 無本沒有"退還本金"，直接拿淨利
+                rowAgentBonus.classList.remove('hidden');
+
+                descNetProfit.innerText = '扣除代發費後實拿淨利！';
+
+                dropShippingFee = distCost * 0.10; // 經銷商成本的 10% 作為代發物流費
+                finalDistNetProfit = distProfit - dropShippingFee; // 從原本的 25% 毛利中扣除一小塊
+                agentTotalProfit = agentProfitBase + dropShippingFee; 
+            }
+
+            // 更新 UI 數字
+            document.getElementById('calc-raw-msrp').innerText = `NT$ ${Math.round(rawMSRP).toLocaleString()}`;
+            document.getElementById('calc-platform-fee').innerText = `- NT$ ${Math.round(platformFee).toLocaleString()}`;
+            document.getElementById('calc-net-pool').innerText = `NT$ ${Math.round(netPool).toLocaleString()}`;
+            
+            document.getElementById('calc-goods-cost').innerText = `NT$ ${Math.round(distCost).toLocaleString()}`;
+            document.getElementById('calc-base-profit').innerText = `+ NT$ ${Math.round(distProfit).toLocaleString()}`;
+            
+            document.getElementById('calc-agent-op-fee').innerText = `- NT$ ${Math.round(dropShippingFee).toLocaleString()}`;
+            document.getElementById('calc-payout-amt').innerText = `NT$ ${Math.round(finalPayoutAmt).toLocaleString()}`;
+            
+            // 代理商區塊
+            document.getElementById('calc-agent-base').innerText = `NT$ ${Math.round(agentProfitBase).toLocaleString()}`;
+            document.getElementById('calc-agent-bonus').innerText = `+NT$ ${Math.round(dropShippingFee).toLocaleString()}`;
+            document.getElementById('calc-agent-profit').innerText = `NT$ ${Math.round(agentTotalProfit).toLocaleString()}`;
+
+            // 最終淨利顯示
+            const netProfitDom = document.getElementById('calc-net-profit');
+            netProfitDom.innerText = `NT$ ${Math.round(finalDistNetProfit).toLocaleString()}`;
+            if (finalDistNetProfit >= 0) {
+                netProfitDom.className = 'text-3xl font-black text-green-400 font-mono drop-shadow-md';
+            } else {
+                netProfitDom.className = 'text-3xl font-black text-red-400 font-mono drop-shadow-md';
+            }
+        }
+
+        // Modal triggers
+        function showContactModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+        function hideContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        // Init
+        window.onload = function() {
+            renderProductList();
+            resetToStandardSet();
+        }
+    </script>
+</body>
+</html>
